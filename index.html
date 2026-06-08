@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Destination</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --muted: #8a7f72;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Subtle grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Radial glow */
+  body::after {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    width: min(420px, 92vw);
+    padding: 52px 44px 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.08), 0 32px 80px rgba(0,0,0,0.6);
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    color: var(--gold);
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light));
+  }
+  .ornament-line.right {
+    background: linear-gradient(to left, transparent, var(--gold-light));
+  }
+  .ornament svg { flex-shrink: 0; }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 10px;
+    animation: fadeUp 0.7s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    animation: fadeUp 0.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .subtitle {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link-btn {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    padding: 18px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s;
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    cursor: pointer;
+  }
+
+  .link-btn:nth-child(1) { animation-delay: 0.28s; }
+  .link-btn:nth-child(2) { animation-delay: 0.36s; }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateX(-101%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+
+  .link-btn:hover::before { transform: translateX(0); }
+
+  .link-btn .btn-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .link-btn .btn-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    display: block;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .link-btn .btn-desc {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    display: block;
+    margin-top: 3px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s;
+  }
+
+  .link-btn:hover .btn-title,
+  .link-btn:hover .btn-desc { color: var(--cream); }
+  .link-btn:hover .btn-label { color: var(--gold-light); }
+
+  .arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: var(--muted);
+    transition: color 0.3s, transform 0.3s;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .link-btn:hover .arrow { color: var(--gold-light); transform: translateY(-50%) translateX(3px); }
+
+  .footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    animation: fadeUp 0.7s 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="eyebrow">Coastal Marine Charters</p>
+  <h1>Connect With Us</h1>
+  <p class="subtitle">Choose where you'd like to go</p>
+  <div class="divider"></div>
+
+  <div class="links">
+    <a class="link-btn" href="https://g.page/r/CeU8NlGN9LIHEAE/review" target="_blank" rel="noopener">
+      <span class="btn-label">Leave a Review</span>
+      <span class="btn-title">Google Reviews</span>
+      <span class="btn-desc">Share your experience with us</span>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="link-btn" href="https://www.instagram.com/coastalmarinecharters?igsh=NHB2eW9wOGM0cHlv" target="_blank" rel="noopener">
+      <span class="btn-label">Follow Us</span>
+      <span class="btn-title">Instagram</span>
+      <span class="btn-desc">@coastalmarinecharters</span>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="link-btn" href="https://coastalmarinecharters.com/" target="_blank" rel="noopener">
+      <span class="btn-label">Learn More</span>
+      <span class="btn-title">Our Website</span>
+      <span class="btn-desc">coastalmarinecharters.com</span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <p class="footer">Coastal Marine Charters · South Florida</p>
+</div>
+</body>
+</html>
